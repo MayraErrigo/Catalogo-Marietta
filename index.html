@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marietta Pastas</title>
+<meta name="claude:search" content="Catálogo de una casa de pastas familiar, pensado para decidir rápido qué comer: accesos por tipo de comida, carta con todos los sabores, formatos y precios a la vista, buscador por sabor y consulta directa por WhatsApp. Estilo editorial claro color papel, títulos en Playfair Display y detalles en dorado mostaza. Muestra si el local está abierto, horarios, ubicación, historia y contacto.">
+<meta name="description" content="Marietta Pastas · Sabores que abrazan. Pastas frescas, salsas, comidas listas para llevar, picadas y postres.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  cálido y práctico: el mostrador de la casa de pastas a las 12, resolver rápido
+   IDEA   la carta impresa de la fábrica de pastas: sabores, formato y precio con puntos guía
+   PICTURE la mesa con el plato humeante arriba; una foto por categoría en los accesos rápidos
+   COLOUR papel #f7f5ee, tinta #171714, mostaza #9c741a / #d6ab43, verde de "abierto"
+   TYPE   Playfair Display (títulos, itálica dorada) + DM Sans (texto) + DM Mono (etiquetas)
+   LAYOUT estado + accesos arriba; carta en dos columnas con categorías fijas; luego local y contacto */
+:root{color-scheme:light;--paper:#f7f5ee;--paper2:#efe9da;--card:#fffdf8;--ink:#171714;--muted:#68645e;--line:#d9d2c2;
+--gold:#9c741a;--gold2:#d6ab43;--ok:#3f8a3a;--off:#c4553c;--navh:68px}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-padding-top:calc(var(--navh) + 70px)}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit}
+.wrap{width:min(1180px,100% - 2*max(5vw,16px));margin-inline:auto}
+.band{padding-block:clamp(48px,7vw,96px)}
+.eyebrow{font:500 12px/1.4 "DM Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,48px);margin-top:10px}
+h1 em,h2 em{font-weight:500;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:500 13px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;transition:background .25s,color .25s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.gold{background:var(--gold2);border-color:var(--gold2);color:#171714}
+.btn.gold:hover{background:#e8bf55}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);margin-right:8px;flex:none}
+.dot.off{background:var(--off)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:30;background:rgba(247,245,238,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 22px "Playfair Display",serif;flex:none}
+.brand img{width:40px;height:40px}
+.pill{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;white-space:nowrap}
+.nav nav{display:flex;gap:24px;margin-left:auto}
+.nav nav a{font:500 12px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;white-space:nowrap;padding:8px 0;border-bottom:1px solid transparent}
+.nav nav a:hover{border-color:var(--gold2)}
+.nav .btn{min-height:42px;padding:0 16px;font-size:12px}
+.burger{display:none;place-items:center;width:44px;height:44px;margin-left:auto;border:1px solid var(--line);border-radius:50%;background:var(--card);cursor:pointer;flex:none}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:transform .2s,background .2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.nav.abierto .burger span{background:transparent}
+.nav.abierto .burger span::before{transform:translateY(6px) rotate(45deg)}
+.nav.abierto .burger span::after{transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:900px){
+.burger{display:grid}
+.nav nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;padding:6px max(5vw,16px) 16px;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 18px 30px -24px rgba(40,25,5,.5)}
+.nav.abierto nav{display:flex}
+.nav nav a{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0;border-bottom:1px solid var(--line);font:600 22px "Playfair Display",serif;letter-spacing:0;text-transform:none}
+.nav nav a:last-child{border-bottom:0}
+.nav nav a::after{content:"→";font:400 18px "DM Sans",sans-serif;color:var(--gold)}
+.nav nav a:hover{border-color:var(--line);color:var(--gold)}
+.nav .btn{margin-left:auto}.nav .burger{margin-left:0}}
+@media(max-width:760px){#navWa{display:none}.nav .burger{margin-left:auto}}
+@media(max-width:480px){.brand span{display:none}.nav .wrap{gap:10px}.pill{font-size:12px;padding:5px 10px}}
+</style>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="img/logo.webp" alt="Logo de Marietta Pastas" width="40" height="40"><span>Marietta</span></a>
+    <span class="pill" id="navStatus"><i class="dot"></i>Horarios</span>
+    <nav aria-label="Secciones" id="menuNav"><a href="#carta">Carta</a><a href="#historia">Historia</a><a href="#donde">Dónde estamos</a><a href="#contacto">Contacto</a></nav>
+    <a class="btn gold" id="navWa" href="https://wa.me/5493571528213" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menuNav"><span></span></button>
+  </div>
+</header>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(32px,5vw,64px)}
+.hero-text{border-left:2px solid var(--gold2);padding-left:clamp(18px,3vw,32px)}
+.hero h1{font-size:clamp(44px,6.6vw,80px);margin-top:14px}
+.hero .sub{font:italic 500 clamp(21px,2.4vw,28px)/1.3 "Playfair Display",serif;margin-top:14px}
+.hero .sub span{color:var(--gold)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-meta{margin-top:22px;font-size:15px;color:var(--muted)}
+.hero-meta b{color:var(--ink);font-weight:500}
+.hero-img{border-radius:6px;overflow:hidden;aspect-ratio:4/3}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:70% center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero-img{aspect-ratio:16/8}}
+@media(max-width:600px){.hero-img{display:none}.hero .wrap{padding-block:28px 20px}.hero-actions .btn{flex:1 1 auto}}
+</style>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="eyebrow">Empresa familiar · Pastas artesanales</p>
+      <h1>Pastas artesanales.</h1>
+      <p class="sub">Hechas como en casa.<br><span>Sabores que abrazan.</span></p>
+      <div class="hero-actions">
+        <a class="btn gold" href="#hoy">¿Qué comemos hoy? ↓</a>
+        <a class="btn" id="heroWa" href="https://wa.me/5493571528213" target="_blank" rel="noopener">Consultar</a>
+      </div>
+      <p class="hero-meta" id="heroMeta">San Luis esquina León XIII</p>
+    </div>
+    <div class="hero-img"><img src="img/hero.webp" alt="Plato de pastas caseras sobre una mesa de madera"></div>
+  </div>
+</section>
+
+<style>
+.hoy{padding-bottom:clamp(40px,5vw,64px)}
+.hoy h2{font-size:clamp(28px,3.6vw,38px)}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:22px}
+.tile{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 16px 26px -20px rgba(40,25,5,.45)}
+.tile .ph{aspect-ratio:4/3;background:var(--paper2);overflow:hidden;display:grid;place-items:center}
+.tile .ph img{width:100%;height:100%;object-fit:cover}
+.tile .ph i{font:italic 500 26px "Playfair Display",serif;color:var(--gold)}
+.tile .tx{padding:12px 14px 14px}
+.tile b{display:block;font:600 19px/1.2 "Playfair Display",serif}
+.tile small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.tile span{display:block;font-size:13px;color:var(--gold);margin-top:8px;line-height:1.35}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile small{display:none}.tile b{font-size:17px}.tile .ph{aspect-ratio:16/10}}
+</style>
+<section class="wrap hoy" id="hoy">
+  <p class="eyebrow">Elegí por dónde empezar</p>
+  <h2>¿Qué comemos <em>hoy?</em></h2>
+  <div class="tiles" id="tiles"></div>
+</section>
+
+<style>
+.strip{background:var(--paper2);color:var(--gold);overflow:hidden;border-block:1px solid var(--line)}
+.strip p{display:flex;gap:32px;width:max-content;padding:14px 0;font:500 13px "DM Mono",monospace;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;animation:roll 40s linear infinite}
+.strip b{color:var(--ink);font-weight:400}
+@keyframes roll{to{transform:translateX(-50%)}}
+</style>
+<div class="strip" aria-hidden="true"><p id="stripText"></p></div>
+
+<style>
+.chead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px}
+.search{position:relative;flex:1 1 280px;max-width:380px}
+.search input{width:100%;min-height:48px;padding:0 16px 0 44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px "DM Sans",sans-serif}
+.search svg{position:absolute;left:16px;top:50%;translate:0 -50%;width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:2}
+.catbar{position:sticky;top:var(--navh);z-index:20;background:rgba(247,245,238,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:24px}
+.catbar .wrap{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-block:10px}
+.chip{flex:none;display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px "DM Sans",sans-serif;text-decoration:none;white-space:nowrap}
+.chip:hover{border-color:var(--gold2)}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cat{padding-top:clamp(36px,5vw,56px)}
+.cat-h{display:flex;align-items:center;gap:20px;padding-bottom:6px}
+.cat-h img{width:112px;height:84px;object-fit:cover;border-radius:6px;flex:none}
+.cat-h h3{font-size:clamp(28px,3.4vw,36px)}
+.cat-h p{color:var(--muted)}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px;align-items:start}
+.item{display:flex;flex-direction:column;gap:12px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.ihead{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ihead h4{font:600 24px/1.15 "Playfair Display",serif}
+.price{font:600 18px "Playfair Display",serif;white-space:nowrap}
+.price.soft{font:500 13px "DM Sans",sans-serif;color:var(--muted)}
+.fmt{align-self:flex-start;margin-top:-4px;padding:4px 10px;border-radius:4px;background:#f6eed8;font:500 11px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.grp em{display:block;font:500 11px "DM Mono",monospace;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.grp div{display:flex;flex-wrap:wrap;gap:6px}
+.opt{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:4px 12px;border:1px solid transparent;border-radius:999px;background:var(--paper2);color:var(--ink);font:14px/1.3 "DM Sans",sans-serif;cursor:pointer;text-align:left;transition:background .15s}
+.opt:hover{border-color:var(--gold2)}
+.opt[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.opt[aria-pressed=true] small{color:#d8d0c0}
+.opt[aria-pressed=true]::before{content:"✓";font-weight:700;color:var(--gold2)}
+.opt small{color:var(--muted)}
+.opt b{font-weight:600}
+.opt.hit:not([aria-pressed=true]){background:var(--gold2)}
+.hint{margin-top:-4px;font-size:13px;color:var(--muted)}
+.ifoot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.more summary{display:inline-flex;align-items:center;gap:8px;min-height:42px;cursor:pointer;font-size:14px;font-weight:500;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"+";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);font-size:15px;line-height:1}
+.more[open] summary::after{content:"−"}
+.more .in{display:grid;gap:8px;padding:4px 0 6px;font-size:14px;color:var(--muted)}
+.more .in b{color:var(--ink);font-weight:500}
+.more .in .rec{padding:8px 12px;border-left:2px solid var(--gold2);background:var(--paper)}
+.ask{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px;border-radius:999px;background:var(--gold2);color:#171714;font:500 12px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.ask:hover{background:#e8bf55}
+button.ask{border:0;cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;padding:12px;background:rgba(23,23,20,.45)}
+.sheet.open{display:flex}
+.sheet .box{width:min(520px,100%);display:grid;gap:14px;padding:22px;background:var(--card);border-radius:14px;box-shadow:0 24px 50px -20px rgba(40,25,5,.5);animation:up .25s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+@media(min-width:700px){.sheet{align-items:center}}
+.sheet h3{font-size:26px}
+.sheet .sub{font-size:14px;color:var(--muted);margin-top:-8px}
+.sheet .row2{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.sheet .row2 .btn{flex:1 1 140px;padding:0 14px}
+.sheet .row2 .gold{flex-grow:2}
+.next{display:flex;justify-content:flex-end;margin-top:24px}
+.next button{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:500 15px "DM Sans",sans-serif;cursor:pointer}
+.next button:hover{background:var(--ink);color:var(--paper)}
+.next b{font-family:"Playfair Display",serif;font-weight:600}
+#menu.swap{animation:fade .3s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.found{margin-top:28px;font-size:15px;color:var(--muted)}
+.empty{padding:40px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:6px;margin-top:32px}
+.note{margin-top:32px;font-size:13px;color:var(--muted)}
+@media(max-width:760px){.items{grid-template-columns:1fr;gap:12px}.item{padding:16px}.cat-h img{width:72px;height:56px}.ihead h4{font-size:22px}}
+</style>
+<section class="band" id="carta" style="padding-bottom:0">
+  <div class="wrap chead">
+    <div>
+      <p class="eyebrow">Nuestros productos</p>
+      <h2>La <em>carta.</em></h2>
+    </div>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" placeholder="Buscá un sabor: bondiola, choclo…" aria-label="Buscar producto o sabor" autocomplete="off">
+    </label>
+  </div>
+</section>
+<div class="catbar" id="catbarWrap"><div class="wrap" id="catbar"></div></div>
+<section class="wrap" style="padding-bottom:clamp(48px,7vw,96px)">
+  <p class="hint" style="margin-top:20px">Tocá los sabores que te interesan y después “Consultar”: el mensaje de WhatsApp se arma solo.</p>
+  <div id="menu"></div>
+  <p class="note">Precios sujetos a cambios: confirmalos con nosotros al hacer tu pedido.</p>
+</section>
+
+<style>
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.story img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:6px}
+.story p.big{font:italic 500 24px/1.4 "Playfair Display",serif;margin-top:18px;max-width:30ch}
+.story p.txt{font-size:18px;color:var(--muted);margin-top:16px;max-width:46ch}
+@media(max-width:760px){.story{grid-template-columns:1fr}}
+</style>
+<section class="band" id="historia" style="background:var(--card);border-top:1px solid var(--line)">
+  <div class="wrap story">
+    <img src="img/historia.webp" alt="Manos amasando sobre una mesa de madera enharinada">
+    <div>
+      <p class="eyebrow">Nuestra historia</p>
+      <h2>Todo comenzó <em>en una cocina.</em></h2>
+      <p class="big">Lo que empezó siendo una mesa llena de harina y recetas familiares, hoy es Marietta.</p>
+      <p class="txt">Seguimos cocinando igual. Porque creemos que una buena comida siempre es una excusa para reunir a quienes más queremos.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.where{background:var(--paper2);border-top:1px solid var(--line)}
+.wgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
+.addr{font:500 clamp(28px,3.6vw,40px)/1.15 "Playfair Display",serif;margin:24px 0 10px}
+.status{display:flex;align-items:center;font-size:16px;margin-bottom:26px}
+.hours h3{font:500 12px "DM Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.hrow{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.hrow b{font:500 18px "Playfair Display",serif}
+.hrow span{text-align:right;color:var(--muted);white-space:nowrap}
+.hrow.today b{color:var(--gold)}
+.hrow.today b::after{content:" · hoy";font:400 13px "DM Sans",sans-serif;color:var(--muted)}
+@media(max-width:760px){.wgrid{grid-template-columns:1fr}}
+</style>
+<section class="band where" id="donde">
+  <div class="wrap wgrid">
+    <div>
+      <p class="eyebrow">Dónde estamos</p>
+      <h2>Vení a <em>visitarnos.</em></h2>
+      <p class="addr" id="addr">San Luis esquina León XIII</p>
+      <p class="status" id="status"></p>
+      <a class="btn gold" id="mapBtn" href="https://maps.app.goo.gl/ZsMG87rURMov73cBA" target="_blank" rel="noopener">Abrir en Google Maps ↗</a>
+    </div>
+    <div class="hours"><h3>Horarios</h3><div id="hours"></div></div>
+  </div>
+</section>
+
+<style>
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px);align-items:start}
+.links{display:grid;gap:12px;margin-top:26px}
+.link{display:flex;align-items:center;gap:16px;padding:16px 18px;border:1px solid var(--line);border-radius:6px;text-decoration:none;background:var(--card);transition:border-color .2s}
+.link:hover{border-color:var(--gold2)}
+.link svg{width:28px;height:28px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.link b{display:block;font-weight:500}
+.link small{color:var(--muted);font-size:14px}
+form{display:grid;gap:16px;padding:clamp(22px,3vw,32px);background:var(--card);border:1px solid var(--line);border-radius:6px}
+form h3{font-size:26px}
+form p{color:var(--muted);font-size:15px;margin-top:-8px}
+label.f{display:grid;gap:6px;font-size:14px;font-weight:500}
+.f input,.f select,.f textarea{width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font:16px "DM Sans",sans-serif}
+.f textarea{min-height:100px;resize:vertical}
+form .btn{justify-self:start}
+@media(max-width:760px){.cgrid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="contacto">
+  <div class="wrap cgrid">
+    <div>
+      <p class="eyebrow">Contacto</p>
+      <h2>Hablemos, <em>te esperamos.</em></h2>
+      <p style="color:var(--muted);margin-top:14px;max-width:42ch">Consultas, pedidos o encargos para una reunión: escribinos por donde te quede más cómodo.</p>
+      <div class="links">
+        <a class="link" id="lWa" href="https://wa.me/5493571528213" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8c-1-.5-1.8-1.3-2.3-2.3l.8-1-1-2z"/></svg>
+          <span><b>WhatsApp</b><small id="waTxt">3571-528213</small></span>
+        </a>
+        <a class="link" id="lIg" href="https://instagram.com/marietta_pastas" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>
+          <span><b>Instagram</b><small id="igTxt">@marietta_pastas</small></span>
+        </a>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <h3>Armá tu consulta</h3>
+      <p>Completá y se abre WhatsApp con el mensaje listo para enviar.</p>
+      <label class="f">Tu nombre<input id="fName" type="text" autocomplete="name" placeholder="Ej: Laura"></label>
+      <label class="f">¿Sobre qué producto?<select id="fProd"><option value="">Consulta general</option></select></label>
+      <label class="f">Mensaje<textarea id="fMsg" placeholder="Ej: ¿Tienen sorrentinos de osobuco para el mediodía?"></textarea></label>
+      <a class="btn gold" id="fSend" href="https://wa.me/5493571528213" target="_blank" rel="noopener">Enviar por WhatsApp ↗</a>
+    </form>
+  </div>
+</section>
+
+<style>
+footer{background:var(--paper2);color:var(--muted);padding:48px 0 24px;font-size:14px;border-top:1px solid var(--line)}
+.fgrid{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+.fbrand{display:flex;align-items:center;gap:16px}
+.fbrand img{width:64px;height:64px}
+.fbrand b{display:block;font:600 22px "Playfair Display",serif;color:var(--ink)}
+.fbrand i{font-family:"Playfair Display",serif;color:var(--gold)}
+.fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:32px;padding-top:18px;border-top:1px solid var(--line);font-size:13px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:40;display:none;align-items:center;gap:8px;min-height:52px;padding:0 20px;border-radius:999px;background:var(--gold2);color:#171714;font:500 13px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;box-shadow:0 10px 24px -10px rgba(40,25,5,.6)}
+.fab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){.fab{display:inline-flex}footer{padding-bottom:88px}}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand"><img src="img/logo.webp" alt="" width="64" height="64"><div><b>Marietta Pastas</b><i>Sabores que abrazan</i></div></div>
+    </div>
+    <div class="fbot"><span>© 2026 Marietta Pastas</span><span>Diseñado y desarrollado por <strong>Mayra Errigo</strong></span></div>
+  </div>
+</footer>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+  <div class="box">
+    <h3 id="shTitle">Tu consulta</h3>
+    <p class="sub">Revisalo y tocá “Abrir WhatsApp”. Podés cambiar lo que quieras.</p>
+    <label class="f">Tu nombre<input id="cName" type="text" autocomplete="given-name" placeholder="Ej: Laura"></label>
+    <label class="f">Mensaje<textarea id="cMsg" rows="4"></textarea></label>
+    <div class="row2"><button class="btn" type="button" id="cCancel">Cancelar</button><a class="btn gold" id="cGo" href="#" target="_blank" rel="noopener">Abrir WhatsApp ↗</a></div>
+  </div>
+</div>
+<a class="fab" id="fab" href="https://wa.me/5493571528213" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>Consultar</a>
+
+<script src="datos.js"></script>
+<script>
+{
+const N = NEGOCIO, $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = new Intl.NumberFormat("es-AR", {style:"currency", currency:"ARS", maximumFractionDigits:0});
+const money = n => fmt.format(n).replace(/\s/g, " ");
+const wa = t => "https://wa.me/" + N.whatsapp + (t ? "?text=" + encodeURIComponent(t) : "");
+const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+const isNum = n => typeof n === "number";
+
+/* ---------- Abierto / cerrado ---------- */
+const mins = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+const now = new Date(), today = now.getDay(), nowM = now.getHours() * 60 + now.getMinutes();
+const dayNames = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const turnosDe = d => (N.horarios.find(h => h.nums.includes(d)) || {turnos: []}).turnos;
+const st = (() => {
+  const t = turnosDe(today), open = t.find(([a, b]) => nowM >= mins(a) && nowM < mins(b));
+  if (open) return {on: true, corto: `Abierto · hasta ${open[1]}`, largo: `Abierto ahora, hasta las ${open[1]}`};
+  const later = t.find(([a]) => mins(a) > nowM);
+  if (later) return {on: false, corto: `Abre a las ${later[0]}`, largo: `Cerrado ahora · abre hoy a las ${later[0]}`};
+  for (let i = 1; i <= 7; i++) { const d = (today + i) % 7, n = turnosDe(d);
+    if (n.length) { const cuando = i === 1 ? "mañana" : "el " + dayNames[d]; return {on: false, corto: `Abre ${cuando} ${n[0][0]}`, largo: `Cerrado ahora · abre ${cuando} a las ${n[0][0]}`}; } }
+  return {on: false, corto: "Ver horarios", largo: "Consultá nuestros horarios"};
+})();
+const dot = `<i class="dot ${st.on ? "" : "off"}"></i>`;
+$("#navStatus").innerHTML = dot + esc(st.corto);
+$("#status").innerHTML = dot + esc(st.largo);
+$("#heroMeta").innerHTML = `<b>${esc(st.largo)}</b> · ${esc(N.direccion)}`;
+$("#hours").innerHTML = N.horarios.map(h => `<div class="hrow ${h.nums.includes(today) ? "today" : ""}"><b>${esc(h.dias)}</b><span>${h.turnos.map(t => esc(t[0] + " a " + t[1] + " hs")).join("<br>")}</span></div>`).join("");
+
+/* ---------- Accesos rápidos ---------- */
+const deCat = id => PRODUCTOS.filter(p => p.categoria === id);
+const muestra = id => { const l = deCat(id), n = l.length === 1 ? l[0].grupos[0].items.map(i => i.nombre) : l.map(p => p.nombre);
+  return n.slice(0, 3).join(", ").toLowerCase() + (n.length > 3 ? "…" : ""); };
+$("#tiles").innerHTML = CATEGORIAS.map(c => `<a class="tile" href="#cat-${esc(c.id)}">
+  <div class="ph">${c.foto ? `<img src="${esc(c.foto)}" alt="" data-fb="${esc(c.nombre)}">` : `<i>${esc(c.nombre)}</i>`}</div>
+  <div class="tx"><b>${esc(c.nombre)}</b><small>${esc(c.frase)}</small><span>${esc(muestra(c.id))} →</span></div></a>`).join("");
+sinFoto($("#tiles"));
+$("#catbar").innerHTML = CATEGORIAS.map(c => `<a class="chip" href="#cat-${esc(c.id)}" data-c="${esc(c.id)}">${esc(c.nombre)}</a>`).join("");
+
+/* ---------- Carta ---------- */
+const items = p => p.grupos.flatMap(g => g.items);
+const priceLabel = p => {
+  const ps = items(p).map(i => i.precio).filter(isNum);
+  if (ps.length) return {txt: (ps.length > 1 && Math.min(...ps) !== Math.max(...ps) ? "desde " : "") + money(Math.min(...ps)), soft: false};
+  return {txt: p.precioTexto || "Precio a consultar", soft: true};
+};
+let q = "";
+/* ---------- Selección de sabores y mensaje ---------- */
+const sel = {};
+const elegidos = id => sel[id] || (sel[id] = new Set());
+const askLabel = id => elegidos(id).size ? `Consultar (${elegidos(id).size}) ↗` : "Consultar ↗";
+const lista = a => a.length > 1 ? a.slice(0, -1).join(", ") + " y " + a.at(-1) : a[0];
+function mensaje(p, nombre) {
+  const porGrupo = p.grupos.map((g, gi) => g.items.filter((_, ii) => elegidos(p.id).has(gi + ":" + ii)).map(i => i.nombre.toLowerCase()));
+  const [primero, ...resto] = porGrupo, otros = resto.flat();
+  let que = p.nombre.toLowerCase();
+  if (p.grupos.length === 1 && primero.length) que += " de " + lista(primero);
+  else if (p.grupos.length > 1) { if (primero.length) que += " de " + lista(primero); if (otros.length) que += " (" + lista(otros) + ")"; }
+  const algo = porGrupo.flat().length;
+  return `¡${N.saludo || "Hola Marietta"}!${nombre ? " Te habla " + nombre + "." : ""} Quería consultarte ${algo ? "el precio de" : "por"} ${que}.`;
+}
+function itemHTML(p) {
+  const pr = priceLabel(p), hit = i => q && norm(i.nombre).includes(q);
+  const corto = i => i.detalle && i.detalle.length <= 22;
+  const grupos = p.grupos.map((g, gi) => `<div class="grp">${p.grupos.length > 1 ? `<em>${esc(g.titulo)}</em>` : ""}<div>${g.items.map((i, ii) =>
+    `<button type="button" class="opt ${hit(i) ? "hit" : ""}" data-k="${gi}:${ii}" aria-pressed="${elegidos(p.id).has(gi + ":" + ii)}">${esc(i.nombre)}${corto(i) ? ` <small>· ${esc(i.detalle.toLowerCase())}</small>` : ""}${isNum(i.precio) ? ` <b>${money(i.precio)}</b>` : ""}</button>`).join("")}</div></div>`).join("");
+  const largos = items(p).filter(i => i.detalle && !corto(i));
+  return `<article class="item" id="p-${esc(p.id)}">
+    <div class="ihead"><h4>${esc(p.nombre)}</h4><span class="price ${pr.soft ? "soft" : ""}">${esc(pr.txt)}</span></div>
+    <span class="fmt">${esc(p.formato)}</span>
+    ${grupos}
+    <div class="ifoot">
+      <details class="more"><summary>Más info</summary><div class="in">
+        <p>${esc(p.descripcion)}</p>
+        ${largos.map(i => `<p><b>${esc(i.nombre)}:</b> ${esc(i.detalle)}</p>`).join("")}
+        ${p.sugerencia ? `<p class="rec"><b>Va bien:</b> ${esc(p.sugerencia)}</p>` : ""}
+      </div></details>
+      <button type="button" class="ask" data-ask="${esc(p.id)}">${askLabel(p.id)}</button>
+    </div>
+  </article>`;
+}
+let cat = CATEGORIAS[0].id;
+const coincide = p => !q || norm(p.nombre + " " + p.descripcion + " " + items(p).map(i => i.nombre).join(" ")).includes(q);
+function seccion(c, list) {
+  return `<section class="cat" id="cat-${esc(c.id)}"><div class="cat-h">${c.foto ? `<img src="${esc(c.foto)}" alt="" data-fb="">` : ""}<div><h3>${esc(c.nombre)}</h3><p>${esc(c.frase)}</p></div></div>
+    <div class="items">${list.map(itemHTML).join("")}</div></section>`;
+}
+function sinFoto(root) {
+  root.querySelectorAll("img[data-fb]").forEach(im => {
+    const fb = () => { if (im.dataset.fb) { const i = document.createElement("i"); i.textContent = im.dataset.fb; im.replaceWith(i); } else im.remove(); };
+    if (im.complete && !im.naturalWidth) fb(); else im.addEventListener("error", fb, {once: true});
+  });
+}
+function render(animar) {
+  const menu = $("#menu");
+  document.querySelectorAll("#catbar .chip").forEach(ch => ch.classList.toggle("on", !q && ch.dataset.c === cat));
+  if (q) {
+    const partes = CATEGORIAS.map(c => [c, deCat(c.id).filter(coincide)]).filter(([, l]) => l.length);
+    const total = partes.reduce((n, [, l]) => n + l.length, 0);
+    menu.innerHTML = total
+      ? `<p class="found">${total} ${total === 1 ? "producto" : "productos"} con “${esc($("#q").value.trim())}”</p>` + partes.map(([c, l]) => seccion(c, l)).join("")
+      : `<div class="empty">No encontramos “${esc($("#q").value)}”. Probá con otro sabor o <a href="${esc(wa("Hola Marietta! ¿Tienen " + $("#q").value + "?"))}" target="_blank" rel="noopener">preguntanos por WhatsApp</a>.</div>`;
+  } else {
+    const i = CATEGORIAS.findIndex(c => c.id === cat), c = CATEGORIAS[i], sig = CATEGORIAS[(i + 1) % CATEGORIAS.length];
+    menu.innerHTML = seccion(c, deCat(c.id)) +
+      `<div class="next"><button type="button" data-ir="${esc(sig.id)}">${i === CATEGORIAS.length - 1 ? "Volver a" : "Seguir con"} <b>${esc(sig.nombre)}</b> →</button></div>`;
+  }
+  sinFoto(menu);
+  if (animar) { menu.classList.remove("swap"); void menu.offsetWidth; menu.classList.add("swap"); }
+}
+function irA(id) {
+  cat = id;
+  if (q) { q = ""; $("#q").value = ""; }
+  render(true);
+  const y = $("#menu").getBoundingClientRect().top + scrollY - nav.offsetHeight - $("#catbarWrap").offsetHeight - 8;
+  scrollTo({top: Math.max(0, y), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  const ch = document.querySelector(`#catbar .chip[data-c="${id}"]`); if (ch) $("#catbar").scrollTo({left: ch.offsetLeft - 16, behavior: "smooth"});
+}
+$("#q").addEventListener("input", e => { q = norm(e.target.value.trim()); render(); });
+const sheet = $("#sheet"); let actual = null, editado = false;
+const guardado = () => { try { return localStorage.getItem("marietta-nombre") || ""; } catch { return ""; } };
+const actualizarLink = () => $("#cGo").href = wa($("#cMsg").value.trim());
+function abrir(id) {
+  actual = PRODUCTOS.find(p => p.id === id); if (!actual) return;
+  editado = false; $("#cName").value = guardado();
+  $("#cMsg").value = mensaje(actual, $("#cName").value.trim()); actualizarLink();
+  sheet.classList.add("open"); ($("#cName").value ? $("#cGo") : $("#cName")).focus();
+}
+const cerrar = () => sheet.classList.remove("open");
+$("#menu").addEventListener("click", e => {
+  const o = e.target.closest(".opt");
+  if (o) { const card = o.closest(".item"), id = card.id.slice(2), set = elegidos(id), k = o.dataset.k;
+    set.has(k) ? set.delete(k) : set.add(k); o.setAttribute("aria-pressed", set.has(k));
+    card.querySelector(".ask").textContent = askLabel(id); return; }
+  const a = e.target.closest("[data-ask]"); if (a) abrir(a.dataset.ask);
+});
+$("#cName").addEventListener("input", () => {
+  const n = $("#cName").value.trim(); try { localStorage.setItem("marietta-nombre", n); } catch {}
+  if (!editado && actual) $("#cMsg").value = mensaje(actual, n); actualizarLink();
+});
+$("#cMsg").addEventListener("input", () => { editado = true; actualizarLink(); });
+$("#cGo").addEventListener("click", () => setTimeout(cerrar, 300));
+$("#cCancel").addEventListener("click", cerrar);
+sheet.addEventListener("click", e => { if (e.target === sheet) cerrar(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
+
+/* ---------- Enlaces internos: llevar justo a la sección ---------- */
+document.addEventListener("click", e => {
+  const ir = e.target.closest("[data-ir]"); if (ir) { irA(ir.dataset.ir); return; }
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const h = a.getAttribute("href");
+  if (h.startsWith("#cat-")) { e.preventDefault(); irA(h.slice(5)); return; }
+  const t = document.getElementById(a.getAttribute("href").slice(1)); if (!t) return;
+  e.preventDefault();
+  const extra = 0;
+  const y = t.getBoundingClientRect().top + scrollY - nav.offsetHeight - extra - 8;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  scrollTo({top: Math.max(0, y), behavior: reduce ? "auto" : "smooth"});
+});
+const burger = $("#burger");
+const menuAbierto = v => { $("#nav").classList.toggle("abierto", v); burger.setAttribute("aria-expanded", v); burger.setAttribute("aria-label", v ? "Cerrar menú" : "Abrir menú"); };
+burger.addEventListener("click", () => menuAbierto(!$("#nav").classList.contains("abierto")));
+$("#menuNav").addEventListener("click", e => { if (e.target.closest("a")) menuAbierto(false); });
+document.addEventListener("click", e => { if (!e.target.closest("#nav")) menuAbierto(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") menuAbierto(false); });
+const nav = $("#nav"), setNav = () => document.documentElement.style.setProperty("--navh", nav.offsetHeight + "px");
+const navRo = new ResizeObserver(setNav); navRo.observe(nav);
+
+/* ---------- Contacto ---------- */
+["#addr"].forEach(s => $(s).textContent = N.direccion);
+$("#mapBtn").href = N.mapa;
+const hola = wa("Hola Marietta! Quería hacer una consulta.");
+["#navWa", "#heroWa", "#lWa", "#fab"].forEach(s => $(s).href = hola);
+$("#waTxt").textContent = N.whatsappVisible;
+$("#lIg").href = "https://instagram.com/" + N.instagram; $("#igTxt").textContent = "@" + N.instagram;
+$("#fProd").insertAdjacentHTML("beforeend", PRODUCTOS.map(p => `<option>${esc(p.nombre)}</option>`).join(""));
+const upd = () => {
+  const n = $("#fName").value.trim(), p = $("#fProd").value, m = $("#fMsg").value.trim();
+  $("#fSend").href = wa(`Hola Marietta!${n ? " Soy " + n + "." : ""}${p ? " Quería consultar por " + p.toLowerCase() + "." : ""}${m ? " " + m : ""}`);
+};
+$("#form").addEventListener("input", upd); $("#form").addEventListener("submit", e => e.preventDefault()); upd();
+$("#stripText").innerHTML = Array(2).fill(["Desde nuestra cocina a tu mesa", N.eslogan, "Pastas artesanales", "Empresa familiar"].map(t => `<span>${esc(t)}</span><b>•</b>`).join("")).join("");
+
+render();
+}
+</script>
+</body>
+</html>

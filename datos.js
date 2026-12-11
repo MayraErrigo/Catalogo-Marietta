@@ -50,19 +50,19 @@ const PRODUCTOS = [
       {
         titulo: "Variedades",
         items: [
-          { nombre: "Osobuco", detalle: "Osobuco de ternera cocinado lentamente, con cebolla y morrón.", precio: null },
-          { nombre: "Bondiola", detalle: "Bondiola de cerdo cocinada lentamente, tierna y de sabor intenso.", precio: null },
-          { nombre: "Roast beef", detalle: "", precio: null },
+          { nombre: "Carne y verdura", detalle: "", precio: 13000 },
+          { nombre: "Osobuco", detalle: "Osobuco de ternera cocinado lentamente, con cebolla y morrón.", precio: 17000 },
+          { nombre: "Jamón y queso", detalle: "", precio: 12000 },
+          { nombre: "Bondiola", detalle: "Bondiola de cerdo cocinada lentamente, tierna y de sabor intenso.", precio: 16000 },
+          { nombre: "Roast beef", detalle: "", precio: 18000 },
           { nombre: "Ricota", detalle: "Ricota fresca condimentada, suave y cremosa.", precio: null },
-          { nombre: "Jamón y queso", detalle: "", precio: null },
-          { nombre: "Carne y espinaca", detalle: "", precio: null },
         ],
       },
     ],
   },
   {
-    id: "ravioles",
-    nombre: "Ravioles",
+    id: "raviolines",
+    nombre: "Raviolines",
     categoria: "pastas",
     formato: "Por kilo",
     descripcion: "El clásico de los domingos, con masa fina y bien rellenos.",
@@ -71,26 +71,26 @@ const PRODUCTOS = [
       {
         titulo: "Variedades",
         items: [
-          { nombre: "Pollo", detalle: "Pollo desmenuzado con vegetales frescos.", precio: null },
-          { nombre: "Carne y espinaca", detalle: "", precio: null },
+          { nombre: "Carne y verdura", detalle: "", precio: 16000 },
+          { nombre: "Pollo y queso", detalle: "", precio: 15000 },
         ],
       },
     ],
   },
   {
-    id: "tortellis",
-    nombre: "Tortellis",
+    id: "panzottis",
+    nombre: "Panzottis",
     categoria: "pastas",
     formato: "Por kilo",
-    descripcion: "Pequeños, plegados a mano y con un relleno que sorprende.",
+    descripcion: "Pasta rellena de masa fina, con rellenos bien sabrosos.",
     sugerencia: "El de ternera al Malbec va solo con manteca y queso rallado.",
     grupos: [
       {
         titulo: "Variedades",
         items: [
-          { nombre: "Pollo", detalle: "", precio: null },
-          { nombre: "Carne y espinaca", detalle: "", precio: null },
-          { nombre: "Ternera al Malbec", detalle: "", precio: null },
+          { nombre: "Carne y verdura", detalle: "", precio: 17500 },
+          { nombre: "Pollo y verdura", detalle: "", precio: 16500 },
+          { nombre: "Ternera al Malbec", detalle: "", precio: 18500 },
         ],
       },
     ],
@@ -99,15 +99,16 @@ const PRODUCTOS = [
     id: "noquis",
     nombre: "Ñoquis",
     categoria: "pastas",
-    formato: "Por kilo",
+    formato: "Por kilo o en bandeja",
     descripcion: "Hechos con papas frescas, harina y huevo. Sabor delicado y textura suave.",
     sugerencia: "Con salsa de tomate, bolognesa o salsa rosa.",
+    aviso: "Consultá las promos en nuestras redes",
     grupos: [
       {
         titulo: "Variedades",
         items: [
-          { nombre: "Tradicionales", detalle: "", precio: null },
-          { nombre: "De verdura", detalle: "Coloreados con alimentos naturales: espinaca, remolacha y zanahoria.", precio: null },
+          { nombre: "Tradicionales", detalle: "", precio: 10000 },
+          { nombre: "Tricolor (verdura)", detalle: "Bandeja de 700 g", precio: 10000 },
         ],
       },
     ],
@@ -133,14 +134,21 @@ const PRODUCTOS = [
     id: "canelones",
     nombre: "Canelones",
     categoria: "pastas",
-    formato: "Por media docena",
-    descripcion: "Rellenos de carne vacuna y espinaca, con un toque de especias.",
+    formato: "Por docena o media docena",
+    descripcion: "Canelones de verdura, listos para cocinar con tu salsa preferida.",
     sugerencia: "Con salsa bolognesa o salsa de tomate con pollo desmenuzado.",
     grupos: [
       {
         titulo: "Variedades",
         items: [
-          { nombre: "Carne y espinaca", detalle: "", precio: null },
+          { nombre: "Verdura", detalle: "", precio: null },
+        ],
+      },
+      {
+        titulo: "Presentación",
+        items: [
+          { nombre: "1 docena", detalle: "", precio: 26000 },
+          { nombre: "1/2 docena", detalle: "", precio: 14000 },
         ],
       },
     ],
@@ -154,18 +162,15 @@ const PRODUCTOS = [
     sugerencia: "",
     grupos: [
       {
-        titulo: "Variedades",
+        titulo: "Variedades y tamaños",
         items: [
-          { nombre: "Tomate", detalle: "", precio: null },
-          { nombre: "Bolognesa", detalle: "", precio: null },
-          { nombre: "Pollo desmenuzado", detalle: "", precio: null },
-        ],
-      },
-      {
-        titulo: "Tamaños",
-        items: [
-          { nombre: "Bandeja chica", detalle: "", precio: null },
-          { nombre: "Bandeja grande", detalle: "", precio: null },
+          { nombre: "Bolognesa chica", detalle: "", precio: 5500 },
+          { nombre: "Bolognesa grande", detalle: "", precio: 8000 },
+          { nombre: "Tomate chica", detalle: "", precio: 4000 },
+          { nombre: "Tomate grande", detalle: "", precio: 5500 },
+          { nombre: "Pollo desmenuzado chica", detalle: "", precio: 4500 },
+          { nombre: "Pollo desmenuzado grande", detalle: "", precio: 8500 },
+          { nombre: "Tomate con carne grande", detalle: "", precio: 10000 },
         ],
       },
     ],
@@ -174,15 +179,15 @@ const PRODUCTOS = [
     id: "lasagnas",
     nombre: "Lasañas",
     categoria: "listo",
-    formato: "Lista para calentar",
-    descripcion: "Capas de pasta, relleno y salsa. Solo hay que calentarla.",
+    formato: "Bandeja lista para calentar",
+    descripcion: "Rellena de carne y verdura con jamón y queso. Solo hay que calentarla.",
     sugerencia: "",
     grupos: [
       {
         titulo: "Tamaños",
         items: [
-          { nombre: "Chica", detalle: "Come uno", precio: null },
-          { nombre: "Grande", detalle: "Comen dos o tres", precio: null },
+          { nombre: "Chica", detalle: "Come uno", precio: 15000 },
+          { nombre: "Grande", detalle: "Comen dos o tres", precio: 24000 },
         ],
       },
     ],
@@ -260,7 +265,8 @@ const PRODUCTOS = [
     descripcion: "Te la armamos en el momento. Te mostramos imágenes de cómo queda para que elijas.",
     sugerencia: "",
     precioTexto: "Precio según peso",
-    grupos: [],
+    grupos: [
+    ],
   },
   {
     id: "sandwiches",

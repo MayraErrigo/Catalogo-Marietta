@@ -183,6 +183,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .more .in .rec{padding:8px 12px;border-left:2px solid var(--gold2);background:var(--paper)}
 .ask{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px;border-radius:999px;background:var(--gold2);color:#171714;font:500 12px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
 .ask:hover{background:#e8bf55}
+.aviso{align-self:flex-start;display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border:1px dashed var(--gold2);border-radius:6px;font-size:14px;color:var(--gold);text-decoration:none}
+.aviso:hover{background:#f6eed8}
 button.ask{border:0;cursor:pointer}
 .sheet{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;padding:12px;background:rgba(23,23,20,.45)}
 .sheet.open{display:flex}
@@ -401,12 +403,14 @@ const askLabel = id => elegidos(id).size ? `Consultar (${elegidos(id).size}) ↗
 const lista = a => a.length > 1 ? a.slice(0, -1).join(", ") + " y " + a.at(-1) : a[0];
 function mensaje(p, nombre) {
   const porGrupo = p.grupos.map((g, gi) => g.items.filter((_, ii) => elegidos(p.id).has(gi + ":" + ii)).map(i => i.nombre.toLowerCase()));
+  if (p.grupos.length > 1 && p.grupos[0].items.length === 1 && !porGrupo[0].length) porGrupo[0] = [p.grupos[0].items[0].nombre.toLowerCase()];
   const [primero, ...resto] = porGrupo, otros = resto.flat();
   let que = p.nombre.toLowerCase();
   if (p.grupos.length === 1 && primero.length) que += " de " + lista(primero);
   else if (p.grupos.length > 1) { if (primero.length) que += " de " + lista(primero); if (otros.length) que += " (" + lista(otros) + ")"; }
-  const algo = porGrupo.flat().length;
-  return `¡${N.saludo || "Hola Marietta"}!${nombre ? " Te habla " + nombre + "." : ""} Quería consultarte ${algo ? "el precio de" : "por"} ${que}.`;
+  const marcados = p.grupos.flatMap((g, gi) => g.items.filter((_, ii) => elegidos(p.id).has(gi + ":" + ii)));
+  const sinPrecio = marcados.some(i => !isNum(i.precio));
+  return `¡${N.saludo || "Hola Marietta"}!${nombre ? " Te habla " + nombre + "." : ""} Quería consultarte ${sinPrecio ? "el precio de" : "por"} ${que}.`;
 }
 function itemHTML(p) {
   const pr = priceLabel(p), hit = i => q && norm(i.nombre).includes(q);
@@ -418,6 +422,7 @@ function itemHTML(p) {
     <div class="ihead"><h4>${esc(p.nombre)}</h4><span class="price ${pr.soft ? "soft" : ""}">${esc(pr.txt)}</span></div>
     <span class="fmt">${esc(p.formato)}</span>
     ${grupos}
+    ${p.aviso ? `<a class="aviso" href="https://instagram.com/${esc(N.instagram)}" target="_blank" rel="noopener">★ ${esc(p.aviso)} ↗</a>` : ""}
     <div class="ifoot">
       <details class="more"><summary>Más info</summary><div class="in">
         <p>${esc(p.descripcion)}</p>

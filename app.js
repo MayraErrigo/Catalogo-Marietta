@@ -34,7 +34,7 @@ $("#hours").innerHTML = N.horarios.map(h => `<div class="hrow ${h.nums.includes(
 
 /* ---------- Accesos rápidos ---------- */
 const deCat = id => PRODUCTOS.filter(p => p.categoria === id);
-const muestra = id => { const l = deCat(id), n = l.length === 1 ? [...new Set(l[0].grupos[0].items.map(i => i.nombre.replace(/\s(chica|grande)$/i, "")))] : l.map(p => p.nombre);
+const muestra = id => { const l = deCat(id), n = l.length === 1 ? [...new Set(l[0].grupos[0].items.map(i => i.nombre.replace(/\s(chica|grande)$/i, "")))] : l.map(p => p.nombre.replace(/^combo\s+/i, ""));
   return n.slice(0, 3).join(", ").toLowerCase() + (n.length > 3 ? "…" : ""); };
 $("#tiles").innerHTML = CATEGORIAS.map(c => `<a class="tile" href="#cat-${esc(c.id)}">
   <div class="ph">${c.foto ? `<img src="${esc(c.foto)}" alt="" data-fb="${esc(c.nombre)}">` : `<i>${esc(c.nombre)}</i>`}</div>
@@ -46,7 +46,7 @@ $("#catbar").innerHTML = CATEGORIAS.map(c => `<a class="chip" href="#cat-${esc(c
 const items = p => p.grupos.flatMap(g => g.items);
 const priceLabel = p => {
   if (isNum(p.precioKilo)) return {txt: money(p.precioKilo) + "\u00a0/ kg", soft: false};
-  const ps = items(p).flatMap(i => [i.precio, ...Object.values(i.precios || {})]).filter(isNum);
+  const ps = items(p).flatMap(i => [i.precio, ...Object.values(i.precios || {})]).concat((p.opciones || []).map(o => o.precio)).filter(isNum);
   if (ps.length) return {txt: (ps.length > 1 && Math.min(...ps) !== Math.max(...ps) ? "desde " : "") + money(Math.min(...ps)), soft: false};
   return {txt: p.precioTexto || "Precio a consultar", soft: true};
 };
@@ -56,10 +56,15 @@ const sel = {};
 let modelo = null;
 const elegidos = id => sel[id] || (sel[id] = new Set());
 const askLabel = id => { const p = PRODUCTOS.find(x => x.id === id), n = elegidos(id).size;
+  if (p && p.opciones) return n ? "Consultar ✓ ↗" : "Consultar ↗";
   if (p && p.grupos.length === 2) return n && (p.grupos[0].items.length > 1 || [...elegidos(id)].some(k => k.startsWith("1:"))) ? "Consultar ✓ ↗" : "Consultar ↗";
   return n ? `Consultar (${n}) ↗` : "Consultar ↗"; };
 const lista = a => a.length > 1 ? a.slice(0, -1).join(", ") + " y " + a.at(-1) : a[0];
 function mensaje(p, nombre) {
+  if (p.opciones) {
+    const k = [...elegidos(p.id)][0], op = k !== undefined ? p.opciones[+k.split(":")[1]] : (p.opciones.length === 1 ? p.opciones[0] : null);
+    return `¡${N.saludo || "Hola Marietta"}!${nombre ? " Te habla " + nombre + "." : ""} Quería consultarte por el ${p.nombre.toLowerCase().replace(/^combo /, "combo de ")}${op ? " " + op.nombre.toLowerCase() : ""}.`;
+  }
   const porGrupo = p.grupos.map((g, gi) => g.items.filter((_, ii) => elegidos(p.id).has(gi + ":" + ii)).map(i => i.nombre.toLowerCase()));
   if (p.grupos.length > 1 && p.grupos[0].items.length === 1 && !porGrupo[0].length) porGrupo[0] = [p.grupos[0].items[0].nombre.toLowerCase()];
   const [primero, ...resto] = porGrupo, otros = resto.flat();
@@ -77,7 +82,22 @@ function mensaje(p, nombre) {
   if (modelo && modelo.id === p.id) { que += ` (modelo “${modelo.nombre.toLowerCase()}”)`; sinPrecio = false; }
   return `¡${N.saludo || "Hola Marietta"}!${nombre ? " Te habla " + nombre + "." : ""} Quería consultarte ${sinPrecio ? "el precio de" : "por"} ${que}.`;
 }
+function comboHTML(p) {
+  const pr = priceLabel(p), sel = elegidos(p.id);
+  return `<article class="item combo" id="p-${esc(p.id)}">
+    <div class="ihead"><h4>${esc(p.nombre)}</h4><span class="price">${esc(pr.txt)}</span></div>
+    <span class="fmt">${esc(p.formato)}</span>
+    <div class="cops">${p.opciones.map((o, i) => `<button type="button" class="cop" data-k="0:${i}" aria-pressed="${sel.has("0:" + i)}">
+      <span class="cop-h"><b>${esc(o.nombre)}</b><span class="cop-p">${isNum(o.precio) ? money(o.precio) : "Consultar"}</span></span>
+      <span class="cop-i">${o.incluye.map(x => `<span>${esc(x)}</span>`).join("")}</span></button>`).join("")}</div>
+    <div class="ifoot">
+      <details class="more"><summary>Más info</summary><div class="in"><p>${esc(p.descripcion)}</p></div></details>
+      <button type="button" class="ask" data-ask="${esc(p.id)}">${askLabel(p.id)}</button>
+    </div>
+  </article>`;
+}
 function itemHTML(p) {
+  if (p.opciones) return comboHTML(p);
   const pr = priceLabel(p), hit = i => q && norm(i.nombre).includes(q);
   const corto = i => i.detalle && i.detalle.length <= 22;
   const boton = (i, gi, ii, txt) => `<button type="button" class="opt ${hit(i) ? "hit" : ""}" data-k="${gi}:${ii}" aria-pressed="${elegidos(p.id).has(gi + ":" + ii)}" aria-label="${esc(i.nombre)}">${txt}</button>`;
@@ -117,7 +137,7 @@ function itemHTML(p) {
     ${p.nota ? `<p class="nota-p">${esc(p.nota)}</p>` : ""}
     ${p.fotos && p.fotos.length ? `<div class="galeria"><em>Modelos de referencia · tocá para ver</em><div>${p.fotos.map((f, i) => { const src = typeof f === "string" ? f : f.foto, nom = typeof f === "string" ? "Modelo " + (i + 1) : f.nombre;
       return `<button type="button" class="gfoto" data-foto="${esc(src)}" data-nombre="${esc(nom)}" data-prod="${esc(p.id)}" aria-label="Ver ${esc(nom)} más grande"><img src="${esc(src)}" alt="Picada ${esc(nom.toLowerCase())}"><span>${esc(nom)}</span></button>`; }).join("")}</div></div>` : ""}
-    ${p.aviso ? `<a class="aviso" href="https://instagram.com/${esc(N.instagram)}" target="_blank" rel="noopener">★ ${esc(p.aviso)} ↗</a>` : ""}
+    ${p.aviso ? (p.avisoIr ? `<button type="button" class="aviso" data-ir="${esc(p.avisoIr)}">★ ${esc(p.aviso)} →</button>` : `<a class="aviso" href="https://instagram.com/${esc(N.instagram)}" target="_blank" rel="noopener">★ ${esc(p.aviso)} ↗</a>`) : ""}
     <div class="ifoot">
       <details class="more"><summary>Más info</summary><div class="in">
         <p>${esc(p.descripcion)}</p>
@@ -129,7 +149,7 @@ function itemHTML(p) {
   </article>`;
 }
 let cat = CATEGORIAS[0].id;
-const coincide = p => !q || norm(p.nombre + " " + p.descripcion + " " + items(p).map(i => i.nombre).join(" ")).includes(q);
+const coincide = p => !q || norm(p.nombre + " " + p.descripcion + " " + items(p).map(i => i.nombre).join(" ") + " " + (p.opciones || []).flatMap(o => o.incluye).join(" ")).includes(q);
 function seccion(c, list) {
   return `<section class="cat" id="cat-${esc(c.id)}"><div class="cat-h">${c.foto ? `<img src="${esc(c.foto)}" alt="" data-fb="">` : ""}<div><h3>${esc(c.nombre)}</h3><p>${esc(c.frase)}</p></div></div>
     <div class="items">${list.map(itemHTML).join("")}</div></section>`;
@@ -186,6 +206,11 @@ $("#visor").addEventListener("click", e => {
   if (!e.target.closest("#visorImg, .visor-pie")) $("#visor").classList.remove("open"); });
 $("#menu").addEventListener("click", e => {
   const o = e.target.closest(".opt");
+  const co = e.target.closest(".cop");
+  if (co) { const card = co.closest(".item"), id = card.id.slice(2), set = elegidos(id), k = co.dataset.k, tenia = set.has(k);
+    set.clear(); if (!tenia) set.add(k);
+    card.querySelectorAll(".cop").forEach(b => b.setAttribute("aria-pressed", set.has(b.dataset.k)));
+    card.querySelector(".ask").textContent = askLabel(id); return; }
   if (o && o.dataset.k) { const card = o.closest(".item"), id = card.id.slice(2), set = elegidos(id), k = o.dataset.k;
     if (card.classList.contains("pasos")) {
       const g = k.split(":")[0], tenia = set.has(k);
@@ -266,4 +291,36 @@ $("#form").addEventListener("input", upd); $("#form").addEventListener("submit",
 $("#stripText").innerHTML = Array(2).fill(["Desde nuestra cocina a tu mesa", N.eslogan, "Pastas artesanales", "Empresa familiar"].map(t => `<span>${esc(t)}</span><b>•</b>`).join("")).join("");
 
 render();
+
+/* ---------- Ocasiones especiales ---------- */
+if (typeof OCASIONES !== "undefined" && $("#ocasiones")) {
+  $("#ocasiones").innerHTML = OCASIONES.map(o => `<article class="oca">
+    ${o.foto ? `<img src="${esc(o.foto)}" alt="" loading="lazy">` : ""}
+    <div class="oca-t"><h3>${esc(o.nombre)}</h3><p>${esc(o.texto)}</p>
+    <a class="btn gold" href="${esc(wa(`¡${N.saludo || "Hola Marietta"}! ${o.mensaje}`))}" target="_blank" rel="noopener">Consultar ↗</a></div>
+  </article>`).join("");
+}
+
+/* ---------- Especial fiestas ---------- */
+if (typeof FIESTAS !== "undefined" && FIESTAS.activo && new Date() < new Date(FIESTAS.hasta + "T00:00:00")) {
+  const F = FIESTAS;
+  $("#avisoTxt").textContent = F.aviso; $("#avisoTop").classList.add("on");
+  $("#fiTitulo").innerHTML = esc(F.titulo).replace(/(para .*)$/, "<em>$1</em>");
+  $("#fiBajada").textContent = F.bajada;
+  $("#fiGrid").innerHTML = F.productos.map(p => `<article class="fi-card">
+    <img src="${esc(p.foto)}" alt="${esc(p.nombre)}">
+    <div class="fi-t"><span class="tag">Por encargue</span><h3>${esc(p.nombre)}</h3><p>${esc(p.texto)}</p>
+    <a class="btn gold" href="${esc(wa(`¡${N.saludo || "Hola Marietta"}! ${p.mensaje}`))}" target="_blank" rel="noopener">Encargar por WhatsApp ↗</a></div>
+  </article>`).join("");
+  const hoy0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const nb = new Date(now.getFullYear(), 11, 24), an = new Date(now.getFullYear(), 11, 31);
+  const dias = d => Math.round((d - hoy0) / 864e5);
+  let cuenta = "";
+  if (dias(nb) > 1) cuenta = `<b>${dias(nb)}</b><span>días para Nochebuena</span>`;
+  else if (dias(nb) === 1) cuenta = `<b>1</b><span>día para Nochebuena</span>`;
+  else if (dias(nb) === 0) cuenta = `<b>Hoy</b><span>es Nochebuena</span>`;
+  else if (dias(an) > 0) cuenta = `<b>${dias(an)}</b><span>${dias(an) === 1 ? "día" : "días"} para Año Nuevo</span>`;
+  if (cuenta) $("#cuenta").innerHTML = cuenta; else $("#cuenta").remove();
+  $("#fiestas").classList.add("on"); $("#navFiestas").hidden = false;
+}
 }

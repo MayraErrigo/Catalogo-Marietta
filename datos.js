@@ -33,6 +33,7 @@ const NEGOCIO = {
 };
 
 const CATEGORIAS = [
+  { id: "combos",  nombre: "Combos",            frase: "Pasta, salsa, crema y queso: todo resuelto.", foto: "img/hero.webp" },
   { id: "pastas",  nombre: "Pastas frescas",    frase: "Para hervir y servir en minutos.",     foto: "img/pastas.webp" },
   { id: "salsas",  nombre: "Salsas",            frase: "La compañera de tu pasta, lista.",     foto: "img/salsas.webp" },
   { id: "listo",   nombre: "Listo para llevar", frase: "Solo calentar u hornear en casa.",     foto: "img/listo.webp" },
@@ -41,6 +42,50 @@ const CATEGORIAS = [
 ];
 
 const PRODUCTOS = [
+  /* ---------- COMBOS ----------
+     Cada opción tiene: nombre, para cuántos, qué incluye y precio. */
+  {
+    id: "combo-ravioles",
+    nombre: "Combo ravioles",
+    categoria: "combos",
+    formato: "Pasta + salsa + crema + queso",
+    descripcion: "Todo lo que necesitás para un almuerzo de ravioles, listo para cocinar.",
+    sugerencia: "",
+    opciones: [
+      { nombre: "Para 2", incluye: ["500 g de ravioles", "Salsa de tomate chica", "100 g de crema", "Queso rallado"], precio: 15500 },
+      { nombre: "Para 4", incluye: ["1 kg de ravioles", "Salsa de tomate grande", "100 g de crema", "Queso rallado"], precio: 24500 },
+    ],
+    grupos: [],
+  },
+  {
+    id: "combo-noquis",
+    nombre: "Combo ñoquis",
+    categoria: "combos",
+    formato: "Pasta + salsa + crema + queso",
+    descripcion: "Ñoquis con bolognesa, crema y queso rallado: el clásico resuelto.",
+    sugerencia: "",
+    opciones: [
+      { nombre: "Para 2", incluye: ["500 g de ñoquis", "Salsa bolognesa chica", "100 g de crema", "Queso rallado"], precio: 13000 },
+      { nombre: "Para 4", incluye: ["1 kg de ñoquis", "Salsa bolognesa grande", "200 g de crema", "Queso rallado"], precio: 22000 },
+    ],
+    grupos: [],
+  },
+  {
+    id: "combo-tallarines",
+    nombre: "Combo tallarines",
+    categoria: "combos",
+    formato: "Pasta + salsa + crema + queso",
+    descripcion: "Tallarines con bolognesa para toda la familia.",
+    sugerencia: "",
+    opciones: [
+      { nombre: "Para 4", incluye: ["400 g de tallarines", "Salsa bolognesa grande", "100 g de crema", "Queso rallado"], precio: 20000 },
+    ],
+    grupos: [],
+  },
+  /* ---------- PROMOS / COMBOS ----------
+     incluye: lo que trae el combo (una línea por cosa)
+     precio: el precio del combo
+     rinde: opcional, ej. "Comen 4"                        */
   {
     id: "sorrentinos",
     nombre: "Sorrentinos",
@@ -104,7 +149,8 @@ const PRODUCTOS = [
     formato: "Por kilo o en bandeja",
     descripcion: "Hechos con papas frescas, harina y huevo. Sabor delicado y textura suave.",
     sugerencia: "Con salsa de tomate, bolognesa o salsa rosa.",
-    aviso: "Consultá las promos en nuestras redes",
+    aviso: "Hay combo de ñoquis con salsa, crema y queso",
+    avisoIr: "combos",
     grupos: [
       {
         titulo: "Variedades",
@@ -335,3 +381,52 @@ const PRODUCTOS = [
     ],
   },
 ];
+
+/* ---------- OCASIONES ESPECIALES ----------
+   Aparecen en la sección "Para ocasiones especiales".
+   mensaje: así empieza la consulta de WhatsApp. */
+const OCASIONES = [
+  {
+    nombre: "Cumpleaños",
+    texto: "Picadas, sándwiches de miga, empanadas y postres para festejar sin cocinar.",
+    foto: "img/postres.jpg",
+    mensaje: "Quería consultar por un pedido para un cumpleaños.",
+  },
+  {
+    nombre: "Regalos empresariales",
+    texto: "Cajas de picadas para regalar a clientes y equipos de trabajo.",
+    foto: "img/picada1.webp",
+    mensaje: "Quería consultar por cajas de picadas como regalo empresarial.",
+  },
+  {
+    nombre: "Fiestas y reuniones",
+    texto: "Armamos lo que necesites para que vos solo disfrutes con los tuyos.",
+    foto: "img/picada3.webp",
+    mensaje: "Quería consultar por un pedido para una fiesta.",
+  },
+];
+
+/* ---------- ESPECIAL FIESTAS ----------
+   activo: true para mostrarlo, false para ocultarlo.
+   hasta: después de esta fecha se oculta solo (año-mes-día). */
+const FIESTAS = {
+  activo: true,
+  hasta: "2027-01-01",
+  aviso: "Especial Fiestas · Torres de panqueques y sanguchones por encargue",
+  titulo: "Torres y sanguchones para la mesa de fin de año",
+  bajada: "Solo por encargue. Encargalos con anticipación y llegá a la mesa con todo resuelto.",
+  productos: [
+    {
+      nombre: "Torre de panqueques",
+      texto: "Capas y capas de panqueques con fiambres, verduras, huevo y mayonesa. Un clásico de las fiestas.",
+      foto: "img/torre.webp",
+      mensaje: "Quería encargar una torre de panqueques para las fiestas. ¿Qué tamaños y precios tienen?",
+    },
+    {
+      nombre: "Sanguchón",
+      texto: "Sándwich gigante de miga, decorado y listo para cortar. Ideal para Navidad, Año Nuevo y las juntadas de fin de año.",
+      foto: "img/sanguchon.webp",
+      mensaje: "Quería encargar un sanguchón para las fiestas. ¿Qué tamaños y precios tienen?",
+    },
+  ],
+};

@@ -126,8 +126,8 @@ const PRODUCTOS = [
       {
         titulo: "Variedades",
         items: [
-          { nombre: "Cinta chica", detalle: "", precio: null },
-          { nombre: "Cinta grande", detalle: "", precio: null },
+          { nombre: "Cinta chica", detalle: "", precio: 6000 },
+          { nombre: "Cinta grande", detalle: "", precio: 6000 },
         ],
       },
     ],

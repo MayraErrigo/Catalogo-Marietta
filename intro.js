@@ -3,13 +3,16 @@
    Aparece una sola vez por visita (si recargás, no se
    repite). Se saltea tocando la pantalla o con Escape.
    No aparece si el celular tiene reducidas las animaciones.
+   Para verla de nuevo al probar: link + #intro
 ===================================================== */
 (function () {
   var html = document.documentElement;
   var reducir = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var vista = false;
   try { vista = sessionStorage.getItem("marietta-intro") === "1"; } catch (e) {}
-  if (reducir || vista) return;
+  // Para probarla: agregá #intro al final del link y se muestra siempre
+  var forzar = location.hash === "#intro";
+  if (!forzar && (reducir || vista)) return;
 
   html.classList.add("intro");
   var terminado = false, inicio = false;
@@ -34,7 +37,7 @@
   var img = new Image();
   img.onload = empezar;
   img.onerror = terminar;
-  img.src = "img/raviol.webp";
+  img.src = "img/raviol.jpg";
   setTimeout(empezar, 1200);
   setTimeout(terminar, 5000);
 

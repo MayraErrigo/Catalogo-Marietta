@@ -57,7 +57,7 @@ const PRODUCTOS = [
           { nombre: "Jamón y queso", detalle: "", precio: 12000 },
           { nombre: "Bondiola", detalle: "Bondiola de cerdo cocinada lentamente, tierna y de sabor intenso.", precio: 16000 },
           { nombre: "Roast beef", detalle: "", precio: 18000 },
-          { nombre: "Ricotta", detalle: "Ricota fresca condimentada, suave y cremosa.", precio: 12000 },
+          { nombre: "Ricota", detalle: "Ricota fresca condimentada, suave y cremosa.", precio: null },
         ],
       },
     ],

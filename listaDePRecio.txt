@@ -5,7 +5,7 @@ osobuco: 17000
 jamon y queso: 12000
 bondiola: 16000
 roast beef: 18000
-ricotta: 
+ricotta: 12000
 
 ñoquis: 
 tradicionales: 10000

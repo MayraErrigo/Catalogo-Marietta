@@ -44,3 +44,29 @@ grande: 10000
 lasagña: bandeja grande y chica. relleno: carne y verdura con jamon y queso. 
 grande: 24000
 chica: 15000
+
+TARTAS:  
+variedades: pollo, choclo, verdura.  
+chica: 9500
+grande: 17500
+
+EMPANADAS: se vende por media docena 
+árabes: 9000
+dulces: 7500
+acelga: 7000
+jamón y quedo XL: 7000
+saladas: 7500
+pollo: 7000
+
+PIZZA: 
+4 quesos: 12500
+ananá: 14000
+roquefort: 13000
+especial: 11500
+jamón crudo: 13000
+muzzarella: 10500
+calabresa: 12000
+
+picada: se vende por kilo 40000. 
+modelos (fotos) 
+

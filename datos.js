@@ -5,6 +5,8 @@
    actualizar precios, productos, horarios o contacto.
 
    PRECIOS: escribí el número sin puntos ni signo $.
+   (En las salsas, cada sabor tiene su precio chica y grande:
+    precios: { chica: 5500, grande: 8000 } — null si no hay.)
      precio: 12500    → se muestra "$ 12.500"
      precio: null     → se muestra "Precio a consultar"
 
@@ -162,15 +164,19 @@ const PRODUCTOS = [
     sugerencia: "",
     grupos: [
       {
-        titulo: "Variedades y tamaños",
+        titulo: "Sabores",
         items: [
-          { nombre: "Bolognesa chica", detalle: "", precio: 5500 },
-          { nombre: "Bolognesa grande", detalle: "", precio: 8000 },
-          { nombre: "Tomate chica", detalle: "", precio: 4000 },
-          { nombre: "Tomate grande", detalle: "", precio: 5500 },
-          { nombre: "Pollo desmenuzado chica", detalle: "", precio: 4500 },
-          { nombre: "Pollo desmenuzado grande", detalle: "", precio: 8500 },
-          { nombre: "Tomate con carne grande", detalle: "", precio: 10000 },
+          { nombre: "Bolognesa", detalle: "", precio: null, precios: { chica: 5500, grande: 8000 } },
+          { nombre: "Tomate", detalle: "", precio: null, precios: { chica: 4000, grande: 5500 } },
+          { nombre: "Pollo desmenuzado", detalle: "", precio: null, precios: { chica: 4500, grande: 8500 } },
+          { nombre: "Tomate con carne", detalle: "", precio: null, precios: { chica: null, grande: 10000 } },
+        ],
+      },
+      {
+        titulo: "Tamaños",
+        items: [
+          { nombre: "Chica", detalle: "", precio: null },
+          { nombre: "Grande", detalle: "", precio: null },
         ],
       },
     ],
@@ -204,15 +210,15 @@ const PRODUCTOS = [
         titulo: "Sabores",
         items: [
           { nombre: "Pollo", detalle: "", precio: null },
-          { nombre: "Verdura", detalle: "", precio: null },
           { nombre: "Choclo", detalle: "", precio: null },
+          { nombre: "Verdura", detalle: "", precio: null },
         ],
       },
       {
         titulo: "Tamaños",
         items: [
-          { nombre: "Chica", detalle: "Come uno", precio: null },
-          { nombre: "Grande", detalle: "Comen dos", precio: null },
+          { nombre: "Chica", detalle: "Come uno", precio: 9500 },
+          { nombre: "Grande", detalle: "Comen dos", precio: 17500 },
         ],
       },
     ],
@@ -228,11 +234,13 @@ const PRODUCTOS = [
       {
         titulo: "Variedades",
         items: [
-          { nombre: "Especial", detalle: "", precio: null },
-          { nombre: "Napolitana", detalle: "", precio: null },
-          { nombre: "Jamón crudo", detalle: "", precio: null },
-          { nombre: "Ananá", detalle: "", precio: null },
-          { nombre: "Cuatro quesos", detalle: "", precio: null },
+          { nombre: "Muzzarella", detalle: "", precio: 10500 },
+          { nombre: "Especial", detalle: "", precio: 11500 },
+          { nombre: "Calabresa", detalle: "", precio: 12000 },
+          { nombre: "Cuatro quesos", detalle: "", precio: 12500 },
+          { nombre: "Roquefort", detalle: "", precio: 13000 },
+          { nombre: "Jamón crudo", detalle: "", precio: 13000 },
+          { nombre: "Ananá", detalle: "", precio: 14000 },
         ],
       },
     ],
@@ -248,11 +256,12 @@ const PRODUCTOS = [
       {
         titulo: "Variedades",
         items: [
-          { nombre: "Saladas", detalle: "", precio: null },
-          { nombre: "Dulces", detalle: "", precio: null },
-          { nombre: "Árabes", detalle: "", precio: null },
-          { nombre: "Jamón y queso", detalle: "", precio: null },
-          { nombre: "Bondiola", detalle: "", precio: null },
+          { nombre: "Árabes", detalle: "", precio: 9000 },
+          { nombre: "Dulces", detalle: "", precio: 7500 },
+          { nombre: "Acelga", detalle: "", precio: 7000 },
+          { nombre: "Jamón y queso XL", detalle: "", precio: 7000 },
+          { nombre: "Saladas", detalle: "", precio: 7500 },
+          { nombre: "Pollo", detalle: "", precio: 7000 },
         ],
       },
     ],
@@ -261,10 +270,17 @@ const PRODUCTOS = [
     id: "picadas",
     nombre: "Picadas",
     categoria: "picar",
-    formato: "Se arma en el momento",
-    descripcion: "Te la armamos en el momento. Te mostramos imágenes de cómo queda para que elijas.",
+    formato: "Se cobra según el peso",
+    descripcion: "Te la armamos en el momento con fiambres, quesos y acompañamientos. Mirá los modelos de referencia y contanos cuál querés.",
     sugerencia: "",
-    precioTexto: "Precio según peso",
+    nota: "Se pesa la bandeja y pagás solo lo que lleva. No hace falta que sea un kilo.",
+    precioKilo: 40000,          // precio por kilo
+    // Modelos de referencia: cada uno con su foto y un nombre corto
+    fotos: [
+      { foto: "img/picada1.webp", nombre: "En caja" },
+      { foto: "img/picada2.webp", nombre: "En bandeja" },
+      { foto: "img/picada3.webp", nombre: "Tabla redonda" },
+    ],
     grupos: [
     ],
   },

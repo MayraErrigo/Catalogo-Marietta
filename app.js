@@ -258,9 +258,12 @@ document.addEventListener("click", e => {
 /* ---------- Botón flotante: solo cuando el del inicio ya no se ve ---------- */
 let fabPend = false;
 const fabCheck = () => { fabPend = false;
-  const hero = $("#heroWa").getBoundingClientRect(), zona = $("#cartaZona").getBoundingClientRect();
-  const enCarta = zona.top < innerHeight * .6 && zona.bottom > innerHeight * .4;
-  const ver = hero.bottom < 0 && !enCarta;
+  const hero = $("#heroWa").getBoundingClientRect();
+  /* Se oculta en las secciones que ya tienen sus propios botones */
+  const conBotones = ["#cartaZona", "#fiestas", "#ocasiones-sec", "#contacto"].some(s => {
+    const el = $(s); if (!el || !el.offsetHeight) return false;
+    const r = el.getBoundingClientRect(); return r.top < innerHeight * .85 && r.bottom > innerHeight * .15; });
+  const ver = hero.bottom < 0 && !conBotones;
   $("#fab").classList.toggle("ver", ver); $("#fab").tabIndex = ver ? 0 : -1; };
 addEventListener("scroll", () => { if (!fabPend) { fabPend = true; requestAnimationFrame(fabCheck); } }, {passive: true});
 addEventListener("resize", fabCheck); fabCheck();

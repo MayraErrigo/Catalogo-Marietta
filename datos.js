@@ -168,6 +168,8 @@ const PRODUCTOS = [
     formato: "Paquete · comen 4",
     descripcion: "Pasta larga al huevo, lista para hervir y servir en familia.",
     sugerencia: "Combinan con cualquiera de nuestras salsas.",
+    aviso: "Hay combo de tallarines con salsa, crema y queso",
+    avisoIr: "combos",
     grupos: [
       {
         titulo: "Variedades",

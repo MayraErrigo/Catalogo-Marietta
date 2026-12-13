@@ -395,20 +395,17 @@ const OCASIONES = [
   {
     nombre: "Regalos empresariales",
     texto: "Cajas de picadas para regalar a clientes y equipos de trabajo.",
-    foto: "img/picada1.webp",
+    foto: "img/regalo-empresarial.webp",
     mensaje: "Quería consultar por cajas de picadas como regalo empresarial.",
-  },
-  {
-    nombre: "Fiestas y reuniones",
-    texto: "Armamos lo que necesites para que vos solo disfrutes con los tuyos.",
-    foto: "img/picada3.webp",
-    mensaje: "Quería consultar por un pedido para una fiesta.",
   },
 ];
 
 /* ---------- ESPECIAL FIESTAS ----------
    activo: true para mostrarlo, false para ocultarlo.
-   hasta: después de esta fecha se oculta solo (año-mes-día). */
+   hasta: después de esta fecha se oculta solo (año-mes-día).
+   encuadre (opcional): qué parte de la foto se ve si se recorta.
+     "center" (medio), "center top" (arriba), "center bottom" (abajo),
+     "left center" (izquierda), "right center" (derecha). */
 const FIESTAS = {
   activo: true,
   hasta: "2027-01-01",

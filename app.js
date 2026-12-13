@@ -151,7 +151,7 @@ function itemHTML(p) {
 let cat = CATEGORIAS[0].id;
 const coincide = p => !q || norm(p.nombre + " " + p.descripcion + " " + items(p).map(i => i.nombre).join(" ") + " " + (p.opciones || []).flatMap(o => o.incluye).join(" ")).includes(q);
 function seccion(c, list) {
-  return `<section class="cat" id="cat-${esc(c.id)}"><div class="cat-h">${c.foto ? `<img src="${esc(c.foto)}" alt="" data-fb="">` : ""}<div><h3>${esc(c.nombre)}</h3><p>${esc(c.frase)}</p></div></div>
+  return `<section class="cat" id="cat-${esc(c.id)}"><div class="cat-h"><div><h3>${esc(c.nombre)}</h3><p>${esc(c.frase)}</p></div></div>
     <div class="items">${list.map(itemHTML).join("")}</div></section>`;
 }
 function sinFoto(root) {
@@ -308,19 +308,10 @@ if (typeof FIESTAS !== "undefined" && FIESTAS.activo && new Date() < new Date(FI
   $("#fiTitulo").innerHTML = esc(F.titulo).replace(/(para .*)$/, "<em>$1</em>");
   $("#fiBajada").textContent = F.bajada;
   $("#fiGrid").innerHTML = F.productos.map(p => `<article class="fi-card">
-    <img src="${esc(p.foto)}" alt="${esc(p.nombre)}">
+    <img src="${esc(p.foto)}" alt="${esc(p.nombre)}"${p.encuadre ? ` style="object-position:${esc(p.encuadre)}"` : ""}>
     <div class="fi-t"><span class="tag">Por encargue</span><h3>${esc(p.nombre)}</h3><p>${esc(p.texto)}</p>
     <a class="btn gold" href="${esc(wa(`¡${N.saludo || "Hola Marietta"}! ${p.mensaje}`))}" target="_blank" rel="noopener">Encargar por WhatsApp ↗</a></div>
   </article>`).join("");
-  const hoy0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const nb = new Date(now.getFullYear(), 11, 24), an = new Date(now.getFullYear(), 11, 31);
-  const dias = d => Math.round((d - hoy0) / 864e5);
-  let cuenta = "";
-  if (dias(nb) > 1) cuenta = `<b>${dias(nb)}</b><span>días para Nochebuena</span>`;
-  else if (dias(nb) === 1) cuenta = `<b>1</b><span>día para Nochebuena</span>`;
-  else if (dias(nb) === 0) cuenta = `<b>Hoy</b><span>es Nochebuena</span>`;
-  else if (dias(an) > 0) cuenta = `<b>${dias(an)}</b><span>${dias(an) === 1 ? "día" : "días"} para Año Nuevo</span>`;
-  if (cuenta) $("#cuenta").innerHTML = cuenta; else $("#cuenta").remove();
   $("#fiestas").classList.add("on"); $("#navFiestas").hidden = false;
 }
 }

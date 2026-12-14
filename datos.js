@@ -26,8 +26,7 @@ const NEGOCIO = {
 
   // dia: 0 = domingo, 1 = lunes ... 6 = sábado
   horarios: [
-    { dias: "Lunes",               nums: [1],             turnos: [["9:00", "13:00"]] },
-    { dias: "Martes a sábado",     nums: [2, 3, 4, 5, 6], turnos: [["9:00", "13:00"], ["17:30", "21:30"]] },
+    { dias: "Lunes a sábado",      nums: [1, 2, 3, 4, 5, 6], turnos: [["9:00", "13:00"], ["17:30", "21:30"]] },
     { dias: "Domingos y feriados", nums: [0],             turnos: [["10:00", "13:00"], ["19:00", "21:30"]] },
   ],
 };
@@ -174,8 +173,8 @@ const PRODUCTOS = [
       {
         titulo: "Variedades",
         items: [
-          { nombre: "Cinta chica", detalle: "", precio: 6000 },
-          { nombre: "Cinta grande", detalle: "", precio: 6000 },
+          { nombre: "Cinta chica", detalle: "", precio: 6500 },
+          { nombre: "Cinta grande", detalle: "", precio: 6500 },
         ],
       },
     ],
@@ -338,7 +337,7 @@ const PRODUCTOS = [
     categoria: "picar",
     formato: "Docena, media docena o unidad",
     descripcion: "Hechos en el día con pan de miga fresco. También armamos cajas surtidas.",
-    sugerencia: "Pedí una caja surtida para cumpleaños y reuniones.",
+    sugerencia: "Encargá una caja surtida para cumpleaños y reuniones.",
     grupos: [
       {
         titulo: "Variedades",
@@ -392,7 +391,7 @@ const OCASIONES = [
     nombre: "Cumpleaños",
     texto: "Picadas, sándwiches de miga, empanadas y postres para festejar sin cocinar.",
     foto: "img/postres.jpg",
-    mensaje: "Quería consultar por un pedido para un cumpleaños.",
+    mensaje: "Quería consultar por un encargue para un cumpleaños.",
   },
   {
     nombre: "Regalos empresariales",
